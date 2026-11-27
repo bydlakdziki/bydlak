@@ -14,8 +14,8 @@ Instrukcje z `AGENTS.md` (oryginał z czasów Copilota) są włączone poniżej;
 - `docs/` – SEO (`seo-najlepsze-praktyki.md`), strategia marki, Instagram, prompty grafik/logo.
 - `.github/scripts/` – `seo_check.py` (kontrola zbudowanej strony `web/dist`), `indexnow.py` (zgłoszenie URL-i po deployu).
 - `.github/workflows/`:
-  - `deploy.yml` – push na `master` (ścieżki `web/**`): `npm ci` → `npm run build` → `seo_check.py` → FTPS do `./marta/` (home.pl) → IndexNow (`continue-on-error`). Wymaga `fetch-depth: 0` (daty sitemapy z gita).
-  - `seo-check.yml` – PR dotykające `web/**`, skryptu lub docs SEO: build + `seo_check.py`.
+  - `deploy.yml` – push na `master` (ścieżki `web/**` i sam workflow): `npm ci` → `npm run build` → `seo_check.py` → FTPS do `./marta/` (home.pl) → IndexNow (`continue-on-error`). Wymaga `fetch-depth: 0` (daty sitemapy z gita).
+  - `seo-check.yml` – PR dotykające `web/**`, skryptu, workflow lub docs SEO (także ręcznie): build + `seo_check.py`.
   - `ftp-check.yml` – ręczny, tylko odczyt FTPS (diagnostyka). Sekrety `FTP_SERVER`/`FTP_USERNAME`/`FTP_PASSWORD` są tylko w GitHub Secrets.
 
 ## Polecenia (zweryfikowane: build i kontrola SEO przechodzą, 41 stron, 0 błędów, 0 ostrzeżeń)
@@ -29,6 +29,16 @@ cd .. && python3 .github/scripts/seo_check.py   # kontrola SEO po buildzie (z ro
 
 Jedno polecenie przed commitem: `cd web && npm run build && cd .. && python3 .github/scripts/seo_check.py` – wynik ma być **bez błędów i ostrzeżeń**.
 Testów jednostkowych ani lintera brak.
+
+## Preferencje narzędzi i pracy (przeniesione z globalnych ustawień Copilota)
+
+Źródło: dziennik `docs/copilot-srodowisko.md` (tylko na lokalnej gałęzi, nie w repo) – to preferencje użytkownika, nie wymóg repo.
+- Przeglądarka (testy stron, układ responsywny, konsola/sieć): `npx -y chrome-devtools-axi`; przed użyciem sprawdź aktualne `--help`. Statyczną treść pobieraj zwykłym fetchem.
+- GitHub (issues, PR, workflow runs, releases): `npx -y gh-axi`; alternatywnie `gh`.
+- Planowanie większych zadań: `npx -y lavish-axi` (interaktywny plan HTML, lokalnie; bez publikacji na zewnątrz bez zgody). Przy drobnych zadaniach wystarczy czat.
+- Screenshoty ograniczaj: preferuj sprawdzenia tekstowe/liczbowe (snapshot, JS, `seo_check.py`); max jeden contact sheet + jeden check na widok, bez pętli screenshotów.
+- Nie wysyłaj formularzy ani wiadomości i nie zmieniaj ustawień kont tylko w ramach testu; zatrzymaj sesje przeglądarki uruchomione na potrzeby sprawdzenia.
+- Obecność pliku instrukcji nie dowodzi jego zastosowania – weryfikuj wynik próbą.
 
 ## Zasady (z AGENTS.md i web/README.md)
 
